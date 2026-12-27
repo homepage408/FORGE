@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-- Lisensi MIT, juga dicantumkan di setiap `SKILL.md`.
-- Panduan pemakaian per agent di README.
+- MIT license, also declared in every `SKILL.md`.
+- Per-agent usage guide in the README.
+- Documentation and routing test prompts are now in English.
 
 ## 1.0.0 (2026-12-27)
 
-- Sembilan skill engineering dengan 28 file referensi.
-- Instruksi global `AGENTS.md`, dengan adapter untuk Claude Code dan Gemini CLI.
-- Installer per proyek untuk Claude Code, Codex, Copilot, Gemini CLI, dan Grok Build.
-- Validator format dan 37 kasus uji routing beserta runner-nya.
+- Nine engineering skills with 28 reference files.
+- Global instructions in `AGENTS.md`, with adapters for Claude Code and Gemini CLI.
+- Per-project installer for Claude Code, Codex, Copilot, Gemini CLI, and Grok Build.
+- Format validator and 37 routing test cases with a runner.

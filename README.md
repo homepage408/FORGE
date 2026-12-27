@@ -1,156 +1,155 @@
 # FORGE
 
-Kumpulan Agent Skills untuk pekerjaan software engineering. Dipasang **per proyek**, dan memakai format terbuka [Agent Skills](https://agentskills.io/specification.md) sehingga satu sumber bisa dipakai di Claude Code, Codex, GitHub Copilot, Gemini CLI, dan Grok Build.
+A set of Agent Skills for software engineering work. It is installed **per project** and uses the open [Agent Skills](https://agentskills.io/specification.md) format, so one source works in Claude Code, Codex, GitHub Copilot, Gemini CLI, and Grok Build.
 
-## Skill
+## Skills
 
-| Skill | Dipakai untuk |
+| Skill | Use it for |
 | --- | --- |
-| `engineering-brain` | Trade-off dan keputusan lintas domain |
-| `backend-architect` | API, database, auth, queue, concurrency |
-| `frontend-engineer` | React, Next.js, UI/UX, sekaligus mentor frontend |
-| `ai-engineer` | LLM, RAG, agent, document AI, evaluasi |
-| `solution-architect` | Requirement, arsitektur, estimasi, proposal |
-| `fde-engineer` | Meeting klien, discovery, PoC, integrasi |
-| `technical-researcher` | Riset teknologi dari sumber resmi |
-| `devops-engineer` | Deploy, CI/CD, infrastruktur, observability |
-| `code-reviewer` | Review kode berdasarkan severity |
+| `engineering-brain` | Trade-offs and decisions that span domains |
+| `backend-architect` | APIs, databases, auth, queues, concurrency |
+| `frontend-engineer` | React, Next.js, UI/UX, and frontend mentoring |
+| `ai-engineer` | LLMs, RAG, agents, document AI, evaluation |
+| `solution-architect` | Requirements, architecture, estimates, proposals |
+| `fde-engineer` | Client meetings, discovery, PoCs, integrations |
+| `technical-researcher` | Technology research from primary sources |
+| `devops-engineer` | Deployment, CI/CD, infrastructure, observability |
+| `code-reviewer` | Code review with findings by severity |
 
-## Instalasi
+## Installation
 
-Butuh Python 3.9 atau lebih baru, tanpa dependency lain. Jalankan dari folder FORGE:
-
-```bash
-python3 scripts/install.py /path/ke/proyek --dry-run                  # lihat dulu perubahannya
-python3 scripts/install.py /path/ke/proyek                            # semua agent
-python3 scripts/install.py /path/ke/proyek --agents claude,gemini     # agent tertentu
-python3 scripts/install.py /path/ke/proyek --uninstall
-```
-
-- **Update:** jalankan lagi perintah yang sama setelah FORGE berubah. `--agents` menentukan kondisi akhir, jadi sebutkan semua agent yang ingin dipertahankan.
-- **File yang sudah ada aman:** isi `AGENTS.md`, `CLAUDE.md`, dan `GEMINI.md` milik proyek dipertahankan. FORGE hanya mengelola bagian di antara penanda `FORGE:BEGIN` dan `FORGE:END`.
-- **Konflik:** installer berhenti tanpa mengubah apa pun jika ada skill bernama sama atau skill yang sudah Anda edit. `--force` akan menimpanya.
-- **Windows:** tambahkan `--copy` agar tidak memakai symlink.
-- Commit hasilnya ke repository supaya tim mendapat skill yang sama, lalu mulai sesi agent baru.
-
-Instalasi global sengaja tidak didukung, supaya skill tidak ikut aktif di proyek lain.
-
-## Cara pakai di proyek
-
-### 1. Pasang di proyek
+Requires Python 3.9 or later and no other dependencies. Run from the FORGE folder:
 
 ```bash
-cd /path/ke/FORGE
-python3 scripts/install.py /path/ke/proyek
+python3 scripts/install.py /path/to/project --dry-run                  # preview the changes
+python3 scripts/install.py /path/to/project                            # all agents
+python3 scripts/install.py /path/to/project --agents claude,gemini     # selected agents
+python3 scripts/install.py /path/to/project --uninstall
 ```
 
-Hasilnya di proyek Anda:
+- **Updating:** run the same command again after FORGE changes. `--agents` sets the final state, so list every agent you want to keep.
+- **Existing files are safe:** your project's own content in `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` is preserved. FORGE manages only the part between the `FORGE:BEGIN` and `FORGE:END` markers.
+- **Conflicts:** the installer stops without changing anything if a skill with the same name already exists or an installed skill has been edited. `--force` replaces them.
+- **Windows:** add `--copy` to avoid symlinks.
+
+Global installation is deliberately unsupported, so the skills do not become active in other projects.
+
+## Using FORGE in a project
+
+### 1. Install it in the project
+
+```bash
+cd /path/to/FORGE
+python3 scripts/install.py /path/to/project
+```
+
+This adds the following to your project:
 
 ```
-proyek/
-├── AGENTS.md                  # aturan utama, dibaca semua agent
-├── CLAUDE.md                  # mengimpor AGENTS.md
-├── GEMINI.md                  # mengimpor AGENTS.md
+project/
+├── AGENTS.md                  # main rules, used by every agent
+├── CLAUDE.md                  # imports AGENTS.md
+├── GEMINI.md                  # imports AGENTS.md
 ├── .agents/
 │   ├── skills/                # Codex, Copilot, Gemini, Grok
-│   └── forge-manifest.json    # catatan installer, jangan dihapus
-└── .claude/skills/            # Claude Code, symlink ke .agents/skills
+│   └── forge-manifest.json    # installer record, do not delete
+└── .claude/skills/            # Claude Code, symlinks to .agents/skills
 ```
 
-Tulis aturan khusus proyek (perintah build, konvensi, struktur folder) di `AGENTS.md`, **di luar** penanda `FORGE:BEGIN` dan `FORGE:END`. Aturan proyek didahulukan daripada aturan FORGE.
+Write project-specific rules (build commands, conventions, folder structure) in `AGENTS.md`, **outside** the `FORGE:BEGIN` and `FORGE:END` markers. Project rules take precedence over FORGE rules.
 
-### 2. Commit supaya tim ikut memakai
+### 2. Commit it so your team gets it too
 
 ```bash
-cd /path/ke/proyek
+cd /path/to/project
 git add AGENTS.md CLAUDE.md GEMINI.md .agents .claude/skills
 git commit -m "Add FORGE agent skills"
 ```
 
-Pastikan `.agents` dan `.claude/skills` tidak ada di `.gitignore` proyek.
+Make sure `.agents` and `.claude/skills` are not in the project's `.gitignore`.
 
-### 3. Buka agent dari folder proyek
+### 3. Open your agent from the project folder
 
-| Agent | Jalankan | Cek skill terbaca | Panggil manual (opsional) |
+| Agent | Run | Check that skills are found | Invoke manually (optional) |
 | --- | --- | --- | --- |
 | Claude Code | `claude` | `/skills` | `/backend-architect` |
 | Codex | `codex` | `/skills` | `$backend-architect` |
 | Copilot CLI | `copilot` | `/skills list`, `/instructions` | `/backend-architect` |
-| Gemini CLI | `gemini` | `/skills list`, `/memory show` | Sebut nama skill di prompt |
-| Grok Build | `grok` | `grok inspect` (dari terminal) | `/backend-architect` |
+| Gemini CLI | `gemini` | `/skills list`, `/memory show` | Name the skill in your prompt |
+| Grok Build | `grok` | `grok inspect` (from the terminal) | `/backend-architect` |
 
-Kesembilan skill FORGE harus muncul. Jika sesi sudah terbuka saat instalasi, mulai sesi baru. Di Copilot dan Gemini, `/skills reload` juga bisa dipakai.
+All nine FORGE skills should appear. If a session was already open during installation, start a new one. In Copilot and Gemini, `/skills reload` also works.
 
-Pengaturan khusus:
+Agent-specific setup:
 
-- **Codex:** mulai versi 0.176.0, daftar skill awal hanya berisi nama, tanpa deskripsi. Agar pemilihan otomatis lebih akurat, tambahkan ini ke `~/.codex/config.toml`, lalu buka ulang Codex. Pengaturan ini berlaku untuk semua proyek.
+- **Codex:** since version 0.176.0, the initial skill list contains only names, without descriptions. For more accurate automatic selection, add this to `~/.codex/config.toml` and restart Codex. The setting applies to all projects.
 
   ```toml
   [features]
   omit_skill_descriptions = false
   ```
 
-- **Gemini CLI:** setujui konfirmasi yang muncul ketika skill diaktifkan.
-- **Grok Build:** percayai folder saat diminta, atau jalankan `grok --trust`. Tanpa itu, skill dan instruksi proyek tidak dimuat.
+- **Gemini CLI:** approve the prompt that appears when a skill is activated.
+- **Grok Build:** trust the folder when asked, or run `grok --trust`. Otherwise project skills and instructions are not loaded.
 
-### 4. Bertanya seperti biasa
+### 4. Ask as you normally would
 
-Tidak perlu menyebut nama skill. Contoh:
+You do not need to name a skill. Examples:
 
-| Prompt | Skill yang diharapkan |
+| Prompt | Expected skill |
 | --- | --- |
-| "Bagaimana membuat authentication dengan JWT dan refresh token?" | `backend-architect` |
-| "Buat halaman login Next.js beserta API Go-nya." | `frontend-engineer`, `backend-architect` |
-| "Besok meeting dengan klien, apa yang harus saya tanyakan?" | `fde-engineer` |
-| "Review perubahan ini sebelum saya merge." | `code-reviewer` |
-| "Kenapa container saya restart terus?" | `devops-engineer` |
+| "How do I build authentication with JWT and refresh tokens?" | `backend-architect` |
+| "Build a Next.js login page and the Go API behind it." | `frontend-engineer`, `backend-architect` |
+| "I have a client meeting tomorrow. What should I ask?" | `fde-engineer` |
+| "Review these changes before I merge." | `code-reviewer` |
+| "Why does my container keep restarting?" | `devops-engineer` |
 
-Jika skill yang tepat tidak terpilih, panggil manual sesuai tabel di langkah 3.
+If the right skill is not selected, invoke it manually as shown in step 3. Agents are instructed to reply in the language you write in.
 
-## Apa yang selalu aktif?
+## What is always active?
 
-- **Selalu dimuat:** `AGENTS.md` (aturan routing, komunikasi, kejujuran, proses kerja, keamanan), serta daftar nama dan deskripsi skill (di Codex, secara default hanya nama).
-- **Dimuat saat relevan:** isi `SKILL.md`.
-- **Dimuat saat dibutuhkan skill:** file di `references/`.
+- **Always loaded:** `AGENTS.md` (routing, communication, honesty, workflow, and security rules), plus the list of skill names and descriptions (names only by default in Codex).
+- **Loaded when relevant:** the body of a `SKILL.md`.
+- **Loaded when a skill needs it:** files under `references/`.
 
-Slash command tidak diperlukan.
+No slash commands are required.
 
-## Kompatibilitas
+## Compatibility
 
-| Agent | Instruksi | Skill | Status |
+| Agent | Instructions | Skills | Status |
 | --- | --- | --- | --- |
-| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.claude/skills` (symlink) | Diuji langsung |
-| Codex | `AGENTS.md` | `.agents/skills` | Dari dokumentasi, belum diuji |
-| GitHub Copilot | `AGENTS.md` | `.agents/skills` | Dari dokumentasi, belum diuji |
-| Gemini CLI | `GEMINI.md` → `@./AGENTS.md` | `.agents/skills` | Dari dokumentasi, belum diuji |
-| Grok Build | `AGENTS.md` | `.agents/skills` | Dari dokumentasi, belum diuji |
+| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `.claude/skills` (symlinks) | Tested |
+| Codex | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
+| GitHub Copilot | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
+| Gemini CLI | `GEMINI.md` → `@./AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
+| Grok Build | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
 
-Batasan yang perlu diketahui:
+Known limitations:
 
-- **Pemilihan skill tidak dijamin.** Model memutuskan dari deskripsi, jadi hasilnya bisa berbeda antar-model dan antar-sesi.
-- **Claude Code:** skill global dengan nama yang sama mengalahkan skill proyek.
-- **Codex:** pemilihan otomatis bisa lebih lemah karena deskripsi skill tidak dimuat secara default (lihat pengaturan di atas). Daftar skill dibatasi sekitar 2% context window. Skill bernama sama dari lokasi berbeda tidak digabung.
-- **Copilot dan Grok** juga membaca `CLAUDE.md` dan `.claude/skills`, sehingga instruksi atau skill bisa terlihat dua kali jika dipasang bersama Claude. Grok menghapus duplikat skill berdasarkan nama; perilaku Copilot belum dipastikan.
-- **Gemini CLI** meminta konfirmasi setiap kali skill diaktifkan. Jika `context.fileName` diubah sehingga `GEMINI.md` tidak dibaca, tambahkan `AGENTS.md` ke daftar itu.
-- **Grok Build** memuat instruksi proyek hanya setelah folder dipercaya (trust). Periksa hasilnya dengan `grok inspect`.
-- Aplikasi chat web atau mobile (misalnya Gemini atau Grok di browser) tidak membaca folder proyek.
+- **Skill selection is not guaranteed.** The model decides from the descriptions, so results can vary between models and sessions.
+- **Claude Code:** a global skill with the same name overrides the project skill.
+- **Codex:** automatic selection may be weaker because descriptions are not loaded by default (see the setting above). The skill list is limited to about 2% of the context window. Skills with the same name from different locations are not merged.
+- **Copilot and Grok** also read `CLAUDE.md` and `.claude/skills`, so instructions or skills may appear twice when installed alongside Claude. Grok removes duplicate skills by name; Copilot's behavior has not been confirmed.
+- **Gemini CLI** asks for confirmation each time a skill is activated. If `context.fileName` has been changed so that `GEMINI.md` is not read, add `AGENTS.md` to that list.
+- **Grok Build** loads project instructions only after the folder is trusted. Check with `grok inspect`.
+- Web and mobile chat apps, such as Gemini or Grok in a browser, do not read project folders.
 
-Sumber: [Claude Code skills](https://code.claude.com/docs/en/skills) dan [memory](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/skills), [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). Diperiksa 27 Desember 2026.
+Sources: Claude Code [skills](https://code.claude.com/docs/en/skills) and [memory](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/skills), [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). Checked on December 27, 2026.
 
-## Mengubah atau menambah skill
+## Changing or adding skills
 
-1. Edit di `skills/`, bukan di salinan yang terpasang.
-2. Untuk skill baru, tambahkan juga ke tabel di `AGENTS.md` dan minimal satu kasus di `evals/routing-cases.json`.
-3. Jalankan:
+1. Edit files in `skills/`, not the installed copies.
+2. For a new skill, also add it to the table in `AGENTS.md` and add at least one case to `evals/routing-cases.json`.
+3. Run:
 
 ```bash
 python3 scripts/validate.py
-python3 evals/run_routing.py                          # memakai kuota Claude
-python3 evals/run_routing.py --only backend-jwt       # satu kasus saja
+python3 evals/run_routing.py                          # uses your Claude quota
+python3 evals/run_routing.py --only backend-jwt       # a single case
 ```
 
-Dalam kasus uji, `expect` wajib dimuat, `allow` boleh dimuat, dan skill FORGE lain dianggap salah. Hasil terakhir ada di `evals/results-2026-12-27.json`: 37 dari 37 lulus, satu kali jalan per kasus dengan model Sonnet.
+In a test case, `expect` lists skills that must load, `allow` lists skills that may load, and any other FORGE skill counts as a failure. The latest results are in `evals/results-2026-12-27.json`: 37 of 37 passed, one run per case with the Sonnet model.
 
-## Lisensi
+## License
 
-[MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, termasuk untuk proyek komersial, selama pemberitahuan hak cipta dan lisensinya disertakan.
+[MIT](LICENSE). Free to use, modify, and distribute, including in commercial projects, as long as the copyright and license notice is included.

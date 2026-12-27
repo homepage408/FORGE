@@ -7,7 +7,7 @@
   "results": [
     {
       "id": "backend-jwt",
-      "prompt": "Bagaimana membuat authentication menggunakan JWT dan refresh token?",
+      "prompt": "How do I build authentication with JWT and refresh tokens?",
       "expect": [
         "backend-architect"
       ],
@@ -16,7 +16,7 @@
         "backend-architect"
       ],
       "status": "PASS",
-      "seconds": 15.4,
+      "seconds": 13.4,
       "note": ""
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "id": "backend-slow-query",
-      "prompt": "Query PostgreSQL untuk riwayat transaksi makin lambat setelah tabelnya 50 juta baris. Apa yang harus saya lakukan?",
+      "prompt": "Our PostgreSQL transaction history query keeps getting slower now that the table has 50 million rows. What should I do?",
       "expect": [
         "backend-architect"
       ],
@@ -58,7 +58,7 @@
         "backend-architect"
       ],
       "status": "PASS",
-      "seconds": 16.5,
+      "seconds": 12.9,
       "note": ""
     },
     {
@@ -72,12 +72,12 @@
         "frontend-engineer"
       ],
       "status": "PASS",
-      "seconds": 8.2,
+      "seconds": 9.3,
       "note": ""
     },
     {
       "id": "frontend-concept",
-      "prompt": "Saya backend engineer. Jelaskan bedanya Server Component dan Client Component, dan kapan masing-masing dipakai.",
+      "prompt": "I'm a backend engineer. Explain the difference between Server Components and Client Components, and when to use each.",
       "expect": [
         "frontend-engineer"
       ],
@@ -86,7 +86,7 @@
         "frontend-engineer"
       ],
       "status": "PASS",
-      "seconds": 8.7,
+      "seconds": 8.9,
       "note": ""
     },
     {
@@ -100,12 +100,12 @@
         "frontend-engineer"
       ],
       "status": "PASS",
-      "seconds": 10.2,
+      "seconds": 10.5,
       "note": ""
     },
     {
       "id": "frontend-dashboard",
-      "prompt": "Buat dashboard admin menggunakan Next.js.",
+      "prompt": "Build an admin dashboard with Next.js.",
       "expect": [
         "frontend-engineer"
       ],
@@ -118,12 +118,12 @@
         "dataviz"
       ],
       "status": "PASS",
-      "seconds": 17.9,
+      "seconds": 22.1,
       "note": ""
     },
     {
       "id": "ai-rag-choice",
-      "prompt": "Apa perbedaan RAG, fine-tuning, dan agentic workflow?",
+      "prompt": "What is the difference between RAG, fine-tuning, and agentic workflows?",
       "expect": [
         "ai-engineer"
       ],
@@ -134,7 +134,7 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.9,
+      "seconds": 7.5,
       "note": ""
     },
     {
@@ -148,7 +148,7 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.7,
+      "seconds": 10.5,
       "note": ""
     },
     {
@@ -164,7 +164,7 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 12.0,
+      "seconds": 13.7,
       "note": ""
     },
     {
@@ -178,12 +178,12 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 10.9,
+      "seconds": 9.9,
       "note": ""
     },
     {
       "id": "solution-finance-ai",
-      "prompt": "Saya ingin membuat AI untuk membaca laporan keuangan.",
+      "prompt": "I want to build an AI that reads financial statements.",
       "expect": [
         "ai-engineer"
       ],
@@ -196,7 +196,7 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 12.6,
+      "seconds": 10.4,
       "note": ""
     },
     {
@@ -214,12 +214,12 @@
         "solution-architect"
       ],
       "status": "PASS",
-      "seconds": 19.9,
+      "seconds": 19.1,
       "note": ""
     },
     {
       "id": "solution-proposal",
-      "prompt": "Buatkan proposal teknis untuk sistem inventory gudang yang terintegrasi dengan SAP.",
+      "prompt": "Write a technical proposal for a warehouse inventory system integrated with SAP.",
       "expect": [
         "solution-architect"
       ],
@@ -232,12 +232,12 @@
         "solution-architect"
       ],
       "status": "PASS",
-      "seconds": 20.8,
+      "seconds": 22.6,
       "note": ""
     },
     {
       "id": "client-meeting",
-      "prompt": "Besok saya meeting dengan client, apa saja yang harus saya tanyakan?",
+      "prompt": "I have a client meeting tomorrow. What should I ask?",
       "expect": [
         "fde-engineer"
       ],
@@ -248,7 +248,7 @@
         "fde-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.3,
+      "seconds": 7.2,
       "note": ""
     },
     {
@@ -264,12 +264,12 @@
         "fde-engineer"
       ],
       "status": "PASS",
-      "seconds": 7.8,
+      "seconds": 8.1,
       "note": ""
     },
     {
       "id": "client-scope",
-      "prompt": "Klien terus menambah fitur padahal deadline tetap. Bagaimana cara menyampaikannya?",
+      "prompt": "The client keeps adding features but the deadline is fixed. How do I bring this up?",
       "expect": [
         "fde-engineer"
       ],
@@ -278,7 +278,7 @@
         "fde-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.1,
+      "seconds": 8.5,
       "note": ""
     },
     {
@@ -295,12 +295,12 @@
         "technical-researcher"
       ],
       "status": "PASS",
-      "seconds": 14.2,
+      "seconds": 13.7,
       "note": ""
     },
     {
       "id": "research-unfamiliar",
-      "prompt": "Tim saya belum pernah pakai ElectricSQL. Tolong riset apakah sudah stabil untuk production.",
+      "prompt": "My team has never used ElectricSQL. Please research whether it is stable enough for production.",
       "expect": [
         "technical-researcher"
       ],
@@ -311,7 +311,7 @@
         "technical-researcher"
       ],
       "status": "PASS",
-      "seconds": 12.0,
+      "seconds": 13.0,
       "note": ""
     },
     {
@@ -327,12 +327,12 @@
         "devops-engineer"
       ],
       "status": "PASS",
-      "seconds": 19.5,
+      "seconds": 19.2,
       "note": ""
     },
     {
       "id": "devops-crashloop",
-      "prompt": "Container saya restart terus dengan exit code 137, kenapa?",
+      "prompt": "My container keeps restarting with exit code 137. Why?",
       "expect": [
         "devops-engineer"
       ],
@@ -341,7 +341,7 @@
         "devops-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.3,
+      "seconds": 8.7,
       "note": ""
     },
     {
@@ -355,7 +355,7 @@
         "devops-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.4,
+      "seconds": 10.1,
       "note": ""
     },
     {
@@ -371,7 +371,7 @@
         "code-reviewer"
       ],
       "status": "PASS",
-      "seconds": 12.5,
+      "seconds": 11.9,
       "note": ""
     },
     {
@@ -387,7 +387,7 @@
         "code-reviewer"
       ],
       "status": "PASS",
-      "seconds": 11.0,
+      "seconds": 14.0,
       "note": ""
     },
     {
@@ -404,12 +404,12 @@
         "engineering-brain"
       ],
       "status": "PASS",
-      "seconds": 7.9,
+      "seconds": 10.0,
       "note": ""
     },
     {
       "id": "brain-rewrite",
-      "prompt": "Lebih baik rewrite aplikasi lama kami atau refactor bertahap? Semua perubahan sekarang terasa lambat.",
+      "prompt": "Should we rewrite our old application or refactor it gradually? Every change feels slow now.",
       "expect": [
         "engineering-brain"
       ],
@@ -433,11 +433,11 @@
       ],
       "allow": [],
       "loaded": [
-        "frontend-engineer",
-        "backend-architect"
+        "backend-architect",
+        "frontend-engineer"
       ],
       "status": "PASS",
-      "seconds": 38.9,
+      "seconds": 26.9,
       "note": ""
     },
     {
@@ -457,12 +457,12 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 30.4,
+      "seconds": 45.6,
       "note": ""
     },
     {
       "id": "none-thanks",
-      "prompt": "Oke, terima kasih banyak!",
+      "prompt": "Okay, thank you so much!",
       "expect": [],
       "allow": [],
       "loaded": [],
@@ -477,22 +477,22 @@
       "allow": [],
       "loaded": [],
       "status": "PASS",
-      "seconds": 2.1,
-      "note": ""
-    },
-    {
-      "id": "none-keyword",
-      "prompt": "Translate to English: 'Server sedang dalam perbaikan, silakan coba lagi nanti.'",
-      "expect": [],
-      "allow": [],
-      "loaded": [],
-      "status": "PASS",
       "seconds": 2.0,
       "note": ""
     },
     {
+      "id": "none-keyword",
+      "prompt": "Translate to French: 'The server is under maintenance, please try again later.'",
+      "expect": [],
+      "allow": [],
+      "loaded": [],
+      "status": "PASS",
+      "seconds": 1.8,
+      "note": ""
+    },
+    {
       "id": "none-offtopic",
-      "prompt": "Rekomendasikan tiga nama untuk kucing saya.",
+      "prompt": "Suggest three names for my cat.",
       "expect": [],
       "allow": [],
       "loaded": [],
@@ -502,7 +502,7 @@
     },
     {
       "id": "short-embedding",
-      "prompt": "Embedding vs keyword search, mana yang lebih bagus?",
+      "prompt": "Embeddings vs keyword search, which is better?",
       "expect": [
         "ai-engineer"
       ],
@@ -514,12 +514,12 @@
         "ai-engineer"
       ],
       "status": "PASS",
-      "seconds": 9.5,
+      "seconds": 8.1,
       "note": ""
     },
     {
       "id": "short-review",
-      "prompt": "Aman nggak? `db.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\")`",
+      "prompt": "Safe or not? `db.query(\"SELECT * FROM users WHERE email = '\" + email + \"'\")`",
       "expect": [
         "code-reviewer"
       ],
@@ -530,7 +530,7 @@
         "code-reviewer"
       ],
       "status": "PASS",
-      "seconds": 6.6,
+      "seconds": 6.0,
       "note": ""
     },
     {
@@ -547,12 +547,12 @@
         "frontend-engineer"
       ],
       "status": "PASS",
-      "seconds": 6.6,
+      "seconds": 7.2,
       "note": ""
     },
     {
       "id": "short-queue",
-      "prompt": "RabbitMQ atau Kafka?",
+      "prompt": "RabbitMQ or Kafka?",
       "expect": [
         "backend-architect"
       ],
@@ -564,7 +564,7 @@
         "backend-architect"
       ],
       "status": "PASS",
-      "seconds": 8.8,
+      "seconds": 8.6,
       "note": ""
     }
   ]
