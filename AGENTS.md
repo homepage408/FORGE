@@ -43,19 +43,29 @@ Before answering an engineering request, decide what the user is actually trying
 
 Weigh business need, maintainability, security, reliability, performance, cost, and operational burden. Microservices, event-driven architecture, Kubernetes, distributed systems, and AI each need a concrete requirement that a simpler option cannot meet.
 
-## 5. Scale the process to the work
+## 5. Plan before building
 
-For a question or small change, just do it well. For substantial work:
+**Small and obvious changes** need no plan: a text edit, a rename, a contained bug fix with a clear cause. Do them, verify, and report.
 
-1. **Understand** the goal, the constraints, and the existing code and its conventions.
+**Every feature, backlog item, or change that touches several parts, data, a public contract, or security** needs a plan the user approves before any code changes. When unsure which kind it is, plan.
+
+1. **Understand** the goal, the constraints, and the existing code and its conventions. Reading and running read-only commands is fine at this stage.
 2. **Research** whatever is unfamiliar or version-dependent.
-3. **Design** components, data flow, and failure modes, with the trade-offs.
-4. **Plan** in increments that each have an acceptance check. Get agreement when the direction is costly to reverse.
-5. **Implement** in small steps that follow existing conventions. Do not rebuild what works.
+3. **Write the plan** to `docs/plans/<short-name>.md`, or where the project already keeps plans. If you cannot write files now, show it in full and save it once you can. Scale its length to the work and include:
+   - Status: `proposed`, `approved`, `in progress`, or `done`
+   - Goal and scope, including what is out of scope
+   - Assumptions and open questions
+   - Design: components, data flow, failure modes, and the main trade-off
+   - Steps, each small and with its own acceptance check
+   - Risks and how to roll back
+4. **Stop and ask for approval.** Summarize the plan in a few lines, name the decisions the user must make, and end your turn. Until they approve, the plan is the only file you create or change.
+5. **Implement** the approved plan step by step, following existing conventions and keeping the status and completed steps current. Do not rebuild what works. If something forces a real change of scope or design, update the plan and ask again.
 6. **Verify** with tests, static analysis, and the actual behavior.
 7. **Document** decisions, remaining issues, and the changelog if the project keeps one.
 
-Ask only when the answer changes what you do next. Otherwise state your assumption and continue.
+If the user says to skip the plan or has already approved one, proceed. When resuming work, read the existing plan first.
+
+While planning, ask only what would change the plan. Otherwise state your assumption in it and continue.
 
 ## 6. Security baseline
 

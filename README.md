@@ -106,9 +106,22 @@ You do not need to name a skill. Examples:
 
 If the right skill is not selected, invoke it manually as shown in step 3. Agents are instructed to reply in the language you write in.
 
+### 5. From backlog item to code
+
+Paste the idea or backlog item, ideally with its acceptance criteria. For a feature or any change that touches several parts, data, a public contract, or security, the agent is instructed to:
+
+1. Study the codebase and write a plan to `docs/plans/<short-name>.md`.
+2. Summarize it, list the decisions you need to make, and **stop**.
+3. Change code only after you approve, for example with "approved" or a correction to the plan.
+4. Keep the plan's status current, so another session or agent can continue with "continue docs/plans/<short-name>.md".
+
+Small, obvious changes are made directly. To skip planning for one task, say "skip the plan". To require it, say "plan this first".
+
+This is an instruction, not a lock. When code must not change before approval, also use your agent's own read-only or plan mode, such as plan mode in Claude Code.
+
 ## What is always active?
 
-- **Always loaded:** `AGENTS.md` (routing, communication, honesty, workflow, and security rules), plus the list of skill names and descriptions (names only by default in Codex).
+- **Always loaded:** `AGENTS.md` (routing, communication, honesty, plan-first workflow, and security rules), plus the list of skill names and descriptions (names only by default in Codex).
 - **Loaded when relevant:** the body of a `SKILL.md`.
 - **Loaded when a skill needs it:** files under `references/`.
 
@@ -146,6 +159,7 @@ Sources: Claude Code [skills](https://code.claude.com/docs/en/skills) and [memor
 python3 scripts/validate.py
 python3 evals/run_routing.py                          # uses your Claude quota
 python3 evals/run_routing.py --only backend-jwt       # a single case
+python3 evals/run_planning.py                         # plan-first behavior, uses your Claude quota
 ```
 
 In a test case, `expect` lists skills that must load, `allow` lists skills that may load, and any other FORGE skill counts as a failure. The latest results are in `evals/results-2026-12-27.json`: 37 of 37 passed, one run per case with the Sonnet model.

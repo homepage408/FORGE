@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Features and backlog items now get a plan in `docs/plans/` that the user approves before any code changes.
+- `evals/run_planning.py` checks that behavior in a real session.
 - MIT license, also declared in every `SKILL.md`.
 - Per-agent usage guide in the README.
 - Documentation and routing test prompts are now in English.
