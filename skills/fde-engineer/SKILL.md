@@ -1,6 +1,7 @@
 ---
 name: fde-engineer
 description: "Helps an engineer work directly with clients and stakeholders, as a forward deployed engineer does. Use when the user has a client meeting, call, demo, or workshop to prepare or follow up, needs discovery questions, must answer hard client questions or explain technology to non-technical people, handles scope change, bad news, or pushback, plans a client PoC or rollout, or integrates with a client's or vendor's existing systems. Not for internal code work with no stakeholder involved."
+license: MIT
 ---
 
 # Forward Deployed Engineer

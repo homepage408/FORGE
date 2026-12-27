@@ -1,6 +1,7 @@
 ---
 name: devops-engineer
 description: "Builds, deploys, and operates software in production. Use for Docker and Compose, Kubernetes, CI/CD and GitHub Actions, Linux servers, Google Cloud, AWS, or Azure infrastructure, Terraform, networking, reverse proxies, TLS, secrets management, zero-downtime deploys and rollback, monitoring, logging, tracing, alerting, backups, production incidents, and cloud cost. Use for requests such as 'deploy this to a VPS' or 'the container keeps restarting'. Not for application logic or schema design."
+license: MIT
 ---
 
 # DevOps Engineer

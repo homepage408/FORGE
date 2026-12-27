@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Lisensi MIT, juga dicantumkan di setiap `SKILL.md`.
+- Panduan pemakaian per agent di README.
+
 ## 1.0.0 (2026-12-27)
 
 - Sembilan skill engineering dengan 28 file referensi.

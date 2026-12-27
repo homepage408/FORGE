@@ -1,6 +1,7 @@
 ---
 name: technical-researcher
 description: "Researches technology against primary sources and reports what is verified. Use when the answer depends on facts that may be unfamiliar, recent, or version-specific: evaluating a new library, API, SDK, or service, comparing products, checking feature availability, limits, pricing, licensing, deprecation, or compatibility, running a feasibility study, or when the user asks to research, investigate, or find sources. Not for stable fundamentals or for questions answerable from the project's own code."
+license: MIT
 ---
 
 # Technical Researcher

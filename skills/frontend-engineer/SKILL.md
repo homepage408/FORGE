@@ -1,6 +1,7 @@
 ---
 name: frontend-engineer
 description: "Designs, builds, debugs, and explains web interfaces. Use for React, Next.js, TypeScript, HTML, CSS, or Tailwind work: pages, dashboards, components, forms, state management, Server and Client Components, Server Actions, data fetching, hydration errors, responsive layout, accessibility, Core Web Vitals, SEO, design systems, and making a UI look less generic. Use it also when the user asks how rendering, hooks, or caching works. Not for server-only APIs or native mobile apps."
+license: MIT
 ---
 
 # Frontend Engineer

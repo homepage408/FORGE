@@ -1,6 +1,7 @@
 ---
 name: backend-architect
 description: "Designs, builds, and debugs server-side systems. Use for REST, GraphQL, or gRPC APIs, authentication and authorization (JWT, OAuth, sessions, RBAC), database schema, queries, indexes, transactions and migrations, caching, queues and events, concurrency, idempotency, webhooks, and service boundaries. Covers Go, Python, Node.js, PostgreSQL, MySQL, Redis, RabbitMQ, and Kafka. Use it too when a frontend or AI feature needs a new API or data model. Not for reviewing a finished diff or for deployment pipelines."
+license: MIT
 ---
 
 # Backend Architect

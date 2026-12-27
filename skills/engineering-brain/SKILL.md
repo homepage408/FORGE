@@ -1,6 +1,7 @@
 ---
 name: engineering-brain
 description: "Cross-domain engineering judgment for decisions with no single specialist owner. Use when the user weighs a trade-off, asks whether an approach is sound or overkill, compares strategies such as monolith vs microservices, build vs buy, or rewrite vs refactor, must prioritize technical debt against features, or brings a vague problem spanning several domains. Not for implementing within one domain, and not for producing a full solution design or proposal."
+license: MIT
 ---
 
 # Engineering Brain

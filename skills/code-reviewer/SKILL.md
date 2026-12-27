@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
 description: "Independently reviews existing code for defects and reports findings by severity. Use when the user asks to review, audit, or check code, a diff, branch, or pull request, asks 'is this safe?' or 'what is wrong with this code?', even for a one-line snippet, or wants a second opinion on an implementation. Checks correctness, security, race conditions, transactions, error handling, API contracts, performance, tests, and dependencies. Not for writing new features or debugging a known failure."
+license: MIT
 ---
 
 # Code Reviewer

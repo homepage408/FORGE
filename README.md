@@ -150,3 +150,7 @@ python3 evals/run_routing.py --only backend-jwt       # satu kasus saja
 ```
 
 Dalam kasus uji, `expect` wajib dimuat, `allow` boleh dimuat, dan skill FORGE lain dianggap salah. Hasil terakhir ada di `evals/results-2026-12-27.json`: 37 dari 37 lulus, satu kali jalan per kasus dengan model Sonnet.
+
+## Lisensi
+
+[MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, termasuk untuk proyek komersial, selama pemberitahuan hak cipta dan lisensinya disertakan.

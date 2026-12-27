@@ -1,6 +1,7 @@
 ---
 name: solution-architect
 description: "Turns a business problem into an end-to-end solution design. Use when the user wants a whole system or product scoped or architected: functional and non-functional requirements, architecture diagrams, technology selection, integration and data flow, infrastructure sizing, cost or effort estimates, risks, roadmap, PoC scope, or a technical proposal, RFP response, or statement of work. Also for requests such as 'I want to build a system that...'. Not for a single endpoint or component, and not for running the client conversation."
+license: MIT
 ---
 
 # Solution Architect

@@ -1,6 +1,7 @@
 ---
 name: ai-engineer
 description: "Designs and builds practical LLM and AI features. Use to build, explain, or compare LLM integration, prompt design, structured output, tool calling, RAG, embeddings, vector search, AI agents, fine-tuning choices, OCR and document extraction (invoices, statements, contracts), multimodal input, evaluation, hallucination control, guardrails, prompt injection, human review, and AI cost or latency. Covers OpenAI, Anthropic, Gemini, Vertex AI, Document AI, LangGraph, LlamaIndex, pgvector, and Qdrant. Not for merely using an AI assistant to write ordinary code."
+license: MIT
 ---
 
 # AI Engineer
