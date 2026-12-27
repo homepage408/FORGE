@@ -1,0 +1,5 @@
+__pycache__/
+.env*
+
+# Private planning notes
+master-plan.md
