@@ -1,6 +1,6 @@
 # FORGE
 
-A set of Agent Skills for software engineering work. It is installed **per project** and uses the open [Agent Skills](https://agentskills.io/specification.md) format, so one source works in Claude Code, Codex, GitHub Copilot, Gemini CLI, and Grok Build.
+A set of Agent Skills for software engineering work. It is installed **per project** and uses the open [Agent Skills](https://agentskills.io/specification.md) format, so one source works in Claude Code, Codex, GitHub Copilot, Gemini CLI, Google Antigravity, and Grok Build.
 
 ## Skills
 
@@ -28,6 +28,7 @@ python3 scripts/install.py /path/to/project --uninstall
 ```
 
 - **Updating:** run the same command again after FORGE changes. `--agents` sets the final state, so list every agent you want to keep.
+- **Moving to another agent:** run the command with only the new agent, for example `--agents antigravity`. FORGE files the other agents used are removed, and your project's own content stays.
 - **Existing files are safe:** your project's own content in `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` is preserved. FORGE manages only the part between the `FORGE:BEGIN` and `FORGE:END` markers.
 - **Conflicts:** the installer stops without changing anything if a skill with the same name already exists or an installed skill has been edited. `--force` replaces them.
 - **Windows:** add `--copy` to avoid symlinks.
@@ -51,7 +52,7 @@ project/
 ├── CLAUDE.md                  # imports AGENTS.md
 ├── GEMINI.md                  # imports AGENTS.md
 ├── .agents/
-│   ├── skills/                # Codex, Copilot, Gemini, Grok
+│   ├── skills/                # Codex, Copilot, Gemini, Antigravity, Grok
 │   └── forge-manifest.json    # installer record, do not delete
 └── .claude/skills/            # Claude Code, symlinks to .agents/skills
 ```
@@ -76,9 +77,11 @@ Make sure `.agents` and `.claude/skills` are not in the project's `.gitignore`.
 | Codex | `codex` | `/skills` | `$backend-architect` |
 | Copilot CLI | `copilot` | `/skills list`, `/instructions` | `/backend-architect` |
 | Gemini CLI | `gemini` | `/skills list`, `/memory show` | Name the skill in your prompt |
+| Antigravity CLI | `agy` | Type `/` and look for the skill names | `/backend-architect` |
+| Antigravity App | Open the project folder | **Plugins** > **Installed** > **Skills & Rules** | `/backend-architect` |
 | Grok Build | `grok` | `grok inspect` (from the terminal) | `/backend-architect` |
 
-All nine FORGE skills should appear. If a session was already open during installation, start a new one. In Copilot and Gemini, `/skills reload` also works.
+All nine FORGE skills should appear. If a session was already open during installation, start a new one. In Copilot, Gemini, and Antigravity CLI, `/skills reload` also works.
 
 Agent-specific setup:
 
@@ -90,6 +93,7 @@ Agent-specific setup:
   ```
 
 - **Gemini CLI:** approve the prompt that appears when a skill is activated.
+- **Antigravity:** approve terminal commands when asked. In non-interactive mode (`agy -p`), a command that needs approval is denied and the run can end without an answer, so use an interactive session for planning and implementation.
 - **Grok Build:** trust the folder when asked, or run `grok --trust`. Otherwise project skills and instructions are not loaded.
 
 ### 4. Ask as you normally would
@@ -135,6 +139,7 @@ No slash commands are required.
 | Codex | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
 | GitHub Copilot | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
 | Gemini CLI | `GEMINI.md` → `@./AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
+| Google Antigravity | `AGENTS.md` | `.agents/skills` | CLI 1.6.4 tested; App and IDE based on documentation |
 | Grok Build | `AGENTS.md` | `.agents/skills` | Based on documentation, not yet tested |
 
 Known limitations:
@@ -144,10 +149,11 @@ Known limitations:
 - **Codex:** automatic selection may be weaker because descriptions are not loaded by default (see the setting above). The skill list is limited to about 2% of the context window. Skills with the same name from different locations are not merged.
 - **Copilot and Grok** also read `CLAUDE.md` and `.claude/skills`, so instructions or skills may appear twice when installed alongside Claude. Grok removes duplicate skills by name; Copilot's behavior has not been confirmed.
 - **Gemini CLI** asks for confirmation each time a skill is activated. If `context.fileName` has been changed so that `GEMINI.md` is not read, add `AGENTS.md` to that list.
+- **Antigravity** also reads `GEMINI.md`, but does not expand its import, so the rules load once when installed alongside Gemini CLI. Global skills in `~/.gemini/config/skills` and `~/.agents/skills` can be selected together with FORGE skills.
 - **Grok Build** loads project instructions only after the folder is trusted. Check with `grok inspect`.
-- Web and mobile chat apps, such as Gemini or Grok in a browser, do not read project folders.
+- General chat apps, such as Gemini or Grok in a browser, do not read project folders.
 
-Sources: Claude Code [skills](https://code.claude.com/docs/en/skills) and [memory](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/skills), [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). Checked on December 27, 2026.
+Sources: Claude Code [skills](https://code.claude.com/docs/en/skills) and [memory](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/skills), [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Gemini CLI](https://geminicli.com/docs/cli/skills/), Antigravity [skills](https://antigravity.google/docs/skills) and [rules](https://antigravity.google/docs/rules), [Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md). Checked on December 27 and 28, 2026.
 
 ## Changing or adding skills
 

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AGENTS = ("claude", "codex", "copilot", "gemini", "grok")
+AGENTS = ("claude", "codex", "copilot", "gemini", "antigravity", "grok")
 SHARED = ".agents/skills"
 CLAUDE = ".claude/skills"
 MANIFEST = ".agents/forge-manifest.json"
